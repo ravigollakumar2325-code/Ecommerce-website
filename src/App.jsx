@@ -21,7 +21,6 @@ function AppRoutes() {
       <Routes>
         <Route path="/login" element={<Login />} />
         
-        {/* Routes with Top Navbar */}
         <Route path="/" element={
           <div className="d-flex flex-column min-vh-100 bg-body">
             <Navbar />
@@ -40,7 +39,6 @@ function AppRoutes() {
           </div>
         } />
  
-        {/* Dashboard Route (No Top Navbar, Has Sidebar) */}
         <Route path="/dashboard" element={
           <ProtectedRoute>
             <Dashboard />

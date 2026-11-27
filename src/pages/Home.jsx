@@ -27,7 +27,6 @@ const Home = () => {
         </div>
       </div>
  
-      {/* 2. SERVICES SECTION (Matching Navbar link id="services") */}
       <div className="container py-5" id="services">
         <h3 className="fw-bold text-center mb-4">Our Services</h3>
         <div className="row g-3">
@@ -38,7 +37,6 @@ const Home = () => {
         </div>
       </div>
  
-      {/* 3. CATEGORIES / GALLERY SECTION (Matching Navbar link id="gallery") */}
       <div className="bg-body-tertiary py-5" id="gallery">
         <div className="container">
           <h3 className="fw-bold text-center mb-4">Shop by Category</h3>
@@ -71,7 +69,6 @@ const Home = () => {
         </div>
       </div>
  
-      {/* 4. PRODUCTS SECTION */}
       <div className="container py-5" id="products">
         <div className="d-flex justify-content-between align-items-end mb-4">
           <div>
@@ -94,7 +91,6 @@ const Home = () => {
         </div>
       </div>
  
-      {/* 5. ABOUT SECTION (Matching Navbar link id="about") */}
       <div className="bg-body-tertiary py-5" id="about">
         <div className="container py-4">
           <div className="row align-items-center g-5">

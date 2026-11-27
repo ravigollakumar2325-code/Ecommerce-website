@@ -11,6 +11,8 @@ export const AppProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [userRole, setUserRole] = useState('customer');
 
+  const [currentUser, setCurrentUser] = useState({ name: "Rahul Sharma", email: "rahul@example.com", address: "123 Tech Park, Bengaluru", phone: "9876543210" });
+
   const [toasts, setToasts] = useState([]);
   const [cart, setCart] = useState([]);
   const [products, setProducts] = useState(initialProducts);
@@ -29,9 +31,10 @@ export const AppProvider = ({ children }) => {
 
   const login = (email, role) => {
     setIsLoggedIn(true);
-    let displayName = role === 'admin' ? "Rahul Sharma (Admin)" : role === 'seller' ? "Priya Patel (Seller)" : "Amit Kumar";
+    let displayName = role === 'admin' ? "Admin Manager" : role === 'seller' ? "Priya Patel" : "Rahul Sharma";
     setUser({ email: email || `${role}@shopsphere.com`, name: displayName });
     setUserRole(role);
+    setCurrentUser({ ...currentUser, name: displayName, email: email || `${role}@shopsphere.com` });
     addToast(`Welcome back, ${displayName}!`, 'success');
   };
 
@@ -41,6 +44,11 @@ export const AppProvider = ({ children }) => {
     setUserRole('customer');
     setCart([]);
     addToast('Logged out successfully.', 'info');
+  };
+
+  const updateProfile = (updatedData) => {
+    setCurrentUser({ ...currentUser, ...updatedData });
+    addToast('Profile updated successfully!', 'success');
   };
 
   const addToCart = (product) => {
@@ -60,7 +68,7 @@ export const AppProvider = ({ children }) => {
   };
 
   const addProduct = (newProduct) => {
-    setProducts([{ ...newProduct, id: Date.now(), seller: user?.name || "Store" }, ...products]);
+    setProducts([{ ...newProduct, id: Date.now(), seller: currentUser.name }, ...products]);
     addToast('Product added successfully!', 'success');
   };
 
@@ -75,7 +83,7 @@ export const AppProvider = ({ children }) => {
   };
 
   const placeOrder = (total) => {
-    const newOrder = { id: `ORD-${Math.floor(1000 + Math.random() * 9000)}`, customer: user?.name || "Guest", total, status: "Processing", date: new Date().toISOString().split('T')[0] };
+    const newOrder = { id: `ORD-${Math.floor(1000 + Math.random() * 9000)}`, customer: currentUser.name, total, status: "Processing", date: new Date().toISOString().split('T')[0], items: cart.map(c => c.name).join(', ') };
     setOrders([newOrder, ...orders]);
     setCart([]);
     addToast('Order placed successfully!', 'success');
@@ -83,10 +91,8 @@ export const AppProvider = ({ children }) => {
 
   return (
     <AppContext.Provider value={{
-      theme, setTheme, isRTL, setIsRTL,
-      isLoggedIn, user, login, logout, userRole,
-      toasts, addToast, cart, addToCart, removeFromCart,
-      products, addProduct, deleteProduct, orders, updateOrderStatus, placeOrder
+      theme, setTheme, isRTL, setIsRTL, isLoggedIn, user, login, logout, userRole, currentUser, updateProfile,
+      toasts, addToast, cart, addToCart, removeFromCart, products, addProduct, deleteProduct, orders, updateOrderStatus, placeOrder
     }}>
       {children}
     </AppContext.Provider>

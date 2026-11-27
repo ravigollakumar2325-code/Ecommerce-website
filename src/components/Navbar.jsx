@@ -9,7 +9,6 @@ const Navbar = () => {
   const navigate = useNavigate();
  
   const handleRoleSelect = (role) => {
-    // Navigate to login, passing role in state
     navigate('/login', { state: { defaultRole: role } });
   };
  
@@ -32,7 +31,6 @@ const Navbar = () => {
             <li className="nav-item"><a className="nav-link px-3" href="#gallery">Categories</a></li>
             <li className="nav-item"><a className="nav-link px-3" href="#about">About</a></li>
             
-            {/* Dashboards Dropdown */}
             <li className="nav-item dropdown">
               <a className="nav-link dropdown-toggle px-3" href="#" role="button" data-bs-toggle="dropdown">
                 Dashboards
